@@ -23,7 +23,7 @@ static void draw_line(char *prompt, line_t *line)
     if (line->cursor_pos < line->len)
     {
         char seq[32];
-        int n = snprintf(seq, sizeof seq, "\x1b[%dD", line->len - line->cursor_pos);
+        int n = snprintf(seq, sizeof seq, "\x1b[%liD", line->len - line->cursor_pos);
         write(STDOUT_FILENO, seq, n);
     }
 }
