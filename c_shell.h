@@ -17,6 +17,8 @@ char *pwd();
 char **strsplit(char *s, char *delim);
 // Frees the string arr
 void free_arr(char **arr);
+//
+size_t arrlen(void **arr);
 
 /*          INPUT          */
 // Reads the input until ENTER

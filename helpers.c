@@ -17,9 +17,18 @@ void free_arr(char **arr)
 {
     for (size_t i = 0; arr[i]; i++)
     {
-        free(arr[i]);
+        if (arr[i])
+            free(arr[i]);
     }
     free(arr);
+}
+
+size_t arrlen(void **arr)
+{
+    size_t i;
+    for (i = 0; arr[i]; i++)
+        ;
+    return i;
 }
 
 static size_t count_words(char *s, char *delim)
@@ -64,6 +73,8 @@ char **strsplit(char *s, char *delim)
     tokens[count] = NULL;
 
     char *token = strtok(s, delim);
+    if (!token)
+        return tokens;
     int pos = 0;
     while (token)
     {
@@ -71,5 +82,6 @@ char **strsplit(char *s, char *delim)
         token = strtok(NULL, delim);
         pos++;
     }
+
     return tokens;
 }
