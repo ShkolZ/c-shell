@@ -7,7 +7,7 @@ SRCS = main.c input.c helpers.c builtins.c terminal.c
 OBJS = $(SRCS:.c=.o)
 
 
-run: all clean
+run: all clean 
 	./$(NAME)
 
 all: $(NAME)

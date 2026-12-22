@@ -68,9 +68,22 @@ void builtin_history()
 {
 }
 
-void builtin_export(char *arg)
+void builtin_export(char **args)
 {
-    (void)arg;
+    for (size_t i = 0; args[i]; i++)
+    {
+        char *arg = args[i];
+        char **split = strsplit(arg, "=");
+        if (!split)
+        {
+            puts("Couldn't allocate split");
+            return;
+        }
+        char *name = split[0];
+        char *val = split[1];
+        setenv(name, val, 1);
+        free_arr(split);
+    }
 }
 
 void builtin_exit()

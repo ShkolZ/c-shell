@@ -96,38 +96,7 @@ char *handleinput(char *prompt)
     return strndup(line.buff, line.len);
 }
 
-static size_t count_words(char *s)
-{
-
-    size_t count = 0;
-    if (!isspace(s[0]))
-        count++;
-    size_t i = 1;
-    while (s[i])
-    {
-        if (!isspace(s[i]) && isspace(s[i - 1]))
-            count++;
-        i++;
-    }
-
-    return count;
-}
-
 char **tokenize_input(char *input)
 {
-    size_t count = count_words(input);
-    char **tokens = malloc(sizeof(char *) * (count + 1));
-    if (!tokens)
-        return NULL;
-    tokens[count] = NULL;
-
-    char *token = strtok(input, " ");
-    int pos = 0;
-    while (token)
-    {
-        tokens[pos] = strdup(token);
-        token = strtok(NULL, " ");
-        pos++;
-    }
-    return tokens;
+    return strsplit(input, NULL);
 }

@@ -9,10 +9,16 @@
 void terminal_set_normal();
 // Sets the terminal to raw mode
 void terminal_set_raw();
+
+/*          HELPERS         */
 // Returns current wd
 char *pwd();
+// Splits the string by the delimitor
+char **strsplit(char *s, char *delim);
+// Frees the string arr
+void free_arr(char **arr);
 
-// INPUT
+/*          INPUT          */
 // Reads the input until ENTER
 char *handleinput(char *prompt);
 // Separates the input by whitespace
@@ -23,5 +29,9 @@ char **tokenize_input(char *input);
 void builtin_cd(char **args);
 // Exits from the program
 void builtin_exit();
+// Exports the value to env
+void builtin_export(char **args);
+// Prints the history of commands
+void builtin_history();
 
 #endif

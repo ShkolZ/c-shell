@@ -4,15 +4,6 @@
 #include <string.h>
 #include "c_shell.h"
 
-void free_arr(char **arr)
-{
-    for (size_t i = 0; arr[i]; i++)
-    {
-        free(arr[i]);
-    }
-    free(arr);
-}
-
 int main()
 {
     terminal_set_raw();
@@ -35,6 +26,14 @@ int main()
         else if (strcmp(tokens[0], "exit") == 0)
         {
             builtin_exit();
+        }
+        else if (strcmp(tokens[0], "export") == 0)
+        {
+            builtin_export(tokens + 1);
+        }
+        else if (strcmp(tokens[0], "history") == 0)
+        {
+            builtin_history();
         }
         else
         {
