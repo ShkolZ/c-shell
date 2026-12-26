@@ -16,20 +16,20 @@ static char *parse_path(char *path)
     }
     size_t len = strlen(path);
     if (count == 0)
-        return path;
+        return strdup(path);
 
     char *home = getenv("HOME");
     char *new_path = malloc((len + (count * strlen(home))) + 1);
     if (!new_path)
         return NULL;
-    new_path[sizeof new_path] = '\0';
+    new_path[len + (count * strlen(home)) + 1] = '\0';
 
     size_t pos = 0;
     for (size_t i = 0; path[i]; i++)
     {
         if (path[i] == '~')
         {
-            strcpy(new_path, home);
+            strcpy(&new_path[pos], home);
             pos += strlen(home);
         }
         else
@@ -73,6 +73,7 @@ void builtin_cd(char **args)
 
 void builtin_history()
 {
+    history_list();
 }
 
 void builtin_export(char **args)
@@ -97,11 +98,8 @@ void builtin_export(char **args)
             free_arr(split);
             return;
         }
-        puts("export here");
         char *name = split[0];
-        puts("export here2");
         char *val = split[1];
-        puts("export here 3");
         setenv(name, val, 1);
         free_arr(split);
     }

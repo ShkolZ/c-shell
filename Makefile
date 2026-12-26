@@ -3,9 +3,12 @@ NAME = c-shell
 GCC = gcc
 CFLAGS = -Wextra -Werror -Wall
 
-SRCS = main.c input.c helpers.c builtins.c terminal.c
+SRCS = main.c input.c helpers.c builtins.c terminal.c history.c
 OBJS = $(SRCS:.c=.o)
 
+
+run memory: all clean
+	valgrind ./$(NAME)
 
 run: all clean 
 	./$(NAME)

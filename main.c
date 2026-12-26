@@ -1,7 +1,5 @@
-#include <stdbool.h>
 #include <stdlib.h>
 #include <sys/wait.h>
-#include <string.h>
 #include "c_shell.h"
 
 int main()
@@ -49,8 +47,9 @@ int main()
             waitpid(pid, &status, 0);
             terminal_set_raw();
         }
+        history_add(tokens[0]);
         free(curDir);
-        free_arr(tokens);
         free(input);
+        free_arr(tokens);
     }
 }

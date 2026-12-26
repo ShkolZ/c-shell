@@ -4,6 +4,23 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include <stdbool.h>
+#include <string.h>
+
+typedef struct
+{
+    char **entries;
+    size_t count;
+    size_t cap;
+} history_t;
+
+extern history_t history;
+
+/*          HISTORY         */
+// Adds entry to history
+bool history_add(const char *line);
+// List all entries in history
+void history_list();
 
 // Sets the terminal back to normal mode
 void terminal_set_normal();

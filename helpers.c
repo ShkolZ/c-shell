@@ -15,12 +15,15 @@ char *pwd(void)
 
 void free_arr(char **arr)
 {
-    for (size_t i = 0; arr[i]; i++)
+    if (arr)
     {
-        if (arr[i])
-            free(arr[i]);
+        for (size_t i = 0; arr[i]; i++)
+        {
+            if (arr[i])
+                free(arr[i]);
+        }
+        free(arr);
     }
-    free(arr);
 }
 
 size_t arrlen(void **arr)
